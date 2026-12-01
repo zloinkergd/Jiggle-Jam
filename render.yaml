@@ -1,0 +1,20 @@
+# Render Blueprint for Jiggle Jam.
+# One Node web service serves the game and private WebSocket rooms.
+services:
+  - type: web
+    name: jiggle-jam
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node serve.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: JJ_DEV_CODE
+        sync: false
+      - key: JJ_DEV_USER
+        sync: false
